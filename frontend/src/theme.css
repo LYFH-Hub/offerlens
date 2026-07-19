@@ -1,0 +1,43 @@
+:root{
+  --ink:#20333f;
+  --muted:#6c8190;
+  --line:#d6e4e8;
+  --panel:#ffffff;
+  --blue:#2878a8;
+  --blue-dark:#1d5f89;
+  --teal:#24a58f;
+  --warm:#e58a3a;
+  --red:#c85b5b;
+  background:#f7fafb;
+}
+body{background:#f7fafb;color:var(--ink)}
+.sidebar{background:#fff;border-right-color:#d9e7eb}
+.sidebar-caption{color:#7b929e}
+.nav-item{color:#527080}
+.nav-item:hover{background:#f0f8f8;color:#196b78}
+.nav-item.active{background:#e2f4f1;color:#197d78}
+.brand-mark{background:#2c82a9}
+.main-content{background:#f7fafb}
+.panel{border-color:#d9e7eb;box-shadow:0 5px 18px rgba(32,76,92,.06)}
+.primary-button{background:#2785ad;box-shadow:0 3px 8px rgba(39,133,173,.15)}
+.primary-button:hover{background:#1d7197}
+.secondary-button{border-color:#a9d0d5;color:#197c7d;background:#fff}
+.secondary-button:hover{background:#eefaf8}
+.upload-button{border-color:#a9d0d5;color:#197c7d;background:#fff}
+.upload-button:hover{background:#eefaf8}
+.section-intro h2,.panel-title h2{color:#20333f}
+.step-label,.eyebrow{color:#3b8e99}
+.score-number{color:#2588a6}
+.progress i{background:#2eb39e}
+.tag.positive{background:#e2f7f0;color:#187e70}
+.tag.warning{background:#fff1df;color:#aa6827}
+.empty-illustration{background:#e4f4f4;color:#2587a0}
+.resume-upload-panel .upload-box{border-color:#a9d0d5;background:#fbfefe}
+.file-icon{background:#e4f6f3;color:#218e86}
+.resume-selected{background:#f1fbf8;border-color:#b5ddd5}
+.history-row:hover,.change-row:hover,.change-row.chosen{background:#f4fbfa}
+.history-score{background:#e2f6f1;color:#187d72}
+.status-dot.on{background:#2eb39e}
+.auth-side{background:#edf8f7}
+.auth-side:after{border-color:#bde3df}
+.side-kicker{color:#198c82}

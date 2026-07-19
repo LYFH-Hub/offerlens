@@ -1,0 +1,5 @@
+@media (max-width: 620px) {
+  html, body, #app { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .auth-shell { display: block; width: 100%; max-width: 100vw; min-width: 0; }
+  .auth-panel, .auth-form { width: 100%; min-width: 0; }
+}

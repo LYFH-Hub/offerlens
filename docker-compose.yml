@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: offerlens
+      POSTGRES_USER: offerlens
+      POSTGRES_PASSWORD: offerlens_dev
+    volumes:
+      - offerlens-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U offerlens -d offerlens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://offerlens:offerlens_dev@db:5432/offerlens
+      JWT_SECRET: change-this-in-production
+      QIANWEN_API_KEY: ${QIANWEN_API_KEY:-}
+      QIANWEN_BASE_URL: ${QIANWEN_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      QIANWEN_MODEL: ${QIANWEN_MODEL:-qwen-plus}
+      FRONTEND_ORIGIN: http://localhost:4173
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4173:80"
+    depends_on:
+      - backend
+
+volumes:
+  offerlens-db:
+
